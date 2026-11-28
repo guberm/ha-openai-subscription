@@ -917,7 +917,7 @@ class OpenAISubentryFlowHandler(ConfigSubentryFlow):
         if options.get(CONF_SERVICE_TIER) not in service_tiers:
             options.pop(CONF_SERVICE_TIER, None)
 
-        if not subscription and not model.startswith(
+        if not model.startswith(
             tuple(UNSUPPORTED_WEB_SEARCH_MODELS)
         ):
             step_schema.update(
