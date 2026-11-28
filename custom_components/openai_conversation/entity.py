@@ -627,16 +627,15 @@ class OpenAIBaseLLMEntity(Entity):
             ):
                 system_message = cast(EasyInputMessageParam, messages[0])
                 content = system_message["content"]
+                no_citations = "When doing a web search, do not include source citations"
+                # A string keeps the prompt intact for the ChatGPT plan route,
+                # which only moves string system content into `instructions`.
                 if isinstance(content, str):
-                    system_message["content"] = [
-                        ResponseInputTextParam(type="input_text", text=content)
-                    ]
-                system_message["content"].append(  # type: ignore[union-attr]
-                    ResponseInputTextParam(
-                        type="input_text",
-                        text="When doing a web search, do not include source citations",
+                    system_message["content"] = f"{content}\n{no_citations}"
+                else:
+                    content.append(  # type: ignore[union-attr]
+                        ResponseInputTextParam(type="input_text", text=no_citations)
                     )
-                )
 
                 if not model_args["model"].startswith("o"):
                     # o-series models handle this correctly with just a prompt
